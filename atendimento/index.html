@@ -15,21 +15,11 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11382610222">
-    </script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'AW-11382610222');
-    </script>
-
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
+        if (!window.tailwind) document.documentElement.classList.add('offline-css');
+        else window.tailwind.config = {
             theme: {
                 extend: {
                     colors: {
@@ -782,6 +772,21 @@
             animation: fabBounce 0.6s ease;
         }
     </style>
+    <style>
+        #loadMap[hidden], .map-container-3d iframe[hidden], #leadModal.hidden, #legalModal.hidden, #leadModal [hidden] { display:none!important }
+        #leadModal > div { max-height:92svh; overflow-y:auto }
+        #leadReview textarea, #leadReview a, #leadReview button { display:block; width:100%; padding:12px; margin-top:8px; box-sizing:border-box; text-align:center }
+        #leadReview textarea { text-align:left; border:1px solid #888; border-radius:8px }
+        #leadReview a, .offline-css #submitLeadBtn { background:#075c39; color:white; border-radius:12px }
+        .offline-css #leadModal, .offline-css #legalModal { position:fixed; inset:0; z-index:110; background:#0008; display:grid; place-items:center; padding:12px }
+        .offline-css #leadModal > div, .offline-css #legalModal > div { position:relative; background:white; color:#17181b; padding:20px; border-radius:16px; max-height:90svh; overflow:auto; max-width:440px; box-sizing:border-box; width:100% }
+        .offline-css #leadModal :is(input,select,button,label) { display:block; padding:10px; width:100%; box-sizing:border-box; min-height:44px; font-size:16px }
+        #callbackChoice { margin:14px 0; font-size:14px; line-height:1.5 }
+        #callbackChoice label { display:flex; gap:8px; align-items:center; min-height:44px; cursor:pointer }
+        #leadModal #callback { width:20px; height:20px; min-height:20px; flex-shrink:0 }
+        .offline-css #leadModal i { display:none }
+        .offline-css img { max-width:100% }
+    </style>
 </head>
 
 <body class="antialiased">
@@ -1327,7 +1332,8 @@
                     <div
                         class="map-container-3d rounded-2xl overflow-hidden shadow-lg h-48 sm:h-64 border border-gray-200">
                         <!-- Mapa ClickCell -->
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.627138417663!2d-48.26769892479897!3d-18.90361548226581!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94a445ee560070f5%3A0xc16cc05b4848202!2sClick%20Cell%20Conserto%20de%20Celulares%20Uberl%C3%A2ndia!5e0!3m2!1spt-BR!2sbr!4v1773328270991!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <button type="button" class="btn-primary" id="loadMap">Carregar mapa do Google</button>
+                        <iframe hidden title="Localização da ClickCell" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.627138417663!2d-48.26769892479897!3d-18.90361548226581!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94a445ee560070f5%3A0xc16cc05b4848202!2sClick%20Cell%20Conserto%20de%20Celulares%20Uberl%C3%A2ndia!5e0!3m2!1spt-BR!2sbr!4v1773328270991!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer"></iframe>
                     </div>
                 </div>
             </div>
@@ -1380,7 +1386,7 @@
                 <p class="text-gray-500"><i class="fas fa-phone w-5 text-center"></i> (34) 99782-6161</p>
             </div>
             <div class="flex flex-col gap-3">
-                <a href="javascript:void(0)" onclick="openLegalModal('privacy')" class="text-gray-500 hover:text-brand-blue transition-colors">Política de Privacidade</a>
+                <a href="/privacidade/" class="text-gray-500 hover:text-brand-blue transition-colors">Política de Privacidade</a>
                 <a href="javascript:void(0)" onclick="openLegalModal('terms')" class="text-gray-500 hover:text-brand-blue transition-colors">Termos de Uso</a>
             </div>
         </div>
@@ -1799,8 +1805,8 @@
             <div class="h-1.5 w-full bg-gradient-to-r from-brand-blue to-emerald-500"></div>
 
             <!-- Botão Fechar -->
-            <button id="closeLeadModalBtn" class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-800 transition-colors z-10">
-                <i class="fas fa-times text-lg"></i>
+            <button id="closeLeadModalBtn" aria-label="Fechar orçamento" class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-800 transition-colors z-10">
+                <span aria-hidden="true">×</span>
             </button>
 
             <div class="p-8">
@@ -1810,10 +1816,10 @@
                         <i class="fa-solid fa-magnifying-glass-chart"></i>
                     </div>
                     <h3 class="text-xl font-extrabold text-brand-text leading-tight mb-2 tracking-tight">
-                        Descubra o valor da peça com instalação na hora.
+                        Solicite seu orçamento.
                     </h3>
                     <p class="text-sm text-gray-500 leading-relaxed font-light">
-                        Preencha os dados abaixo para liberarmos a tabela de valores do seu aparelho imediatamente.
+                        Informe o aparelho e a peça para preparar sua mensagem.
                     </p>
                 </div>
 
@@ -1828,7 +1834,7 @@
                             <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
                                 <i class="fa-solid fa-mobile-screen"></i>
                             </span>
-                            <input type="text" id="deviceModel" required
+                            <input type="text" id="deviceModel" maxlength="64" required pattern=".*\S.*"
                                 class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm placeholder-gray-400 text-brand-text focus:outline-none focus:border-brand-blue focus:bg-white transition-all font-medium"
                                 placeholder="Ex: iPhone 13, Galaxy A35...">
                         </div>
@@ -1858,7 +1864,11 @@
                     </div>
 
                     <!-- Campo 3: WhatsApp -->
-                    <div>
+                    <div id="callbackChoice" hidden>
+                        <label><input type="checkbox" id="callback"> Quero que a ClickCell me retorne pelo WhatsApp</label>
+                        <p>Ao solicitar retorno, seu número, modelo e peça serão registrados no Google Planilhas para este orçamento. Você pode continuar sem solicitar retorno.</p>
+                    </div>
+                    <div id="phoneGroup" hidden>
                         <label for="userPhone" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
                             Seu WhatsApp com DDD *
                         </label>
@@ -1866,7 +1876,7 @@
                             <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
                                 <i class="fa-brands fa-whatsapp font-bold"></i>
                             </span>
-                            <input type="tel" id="userPhone" required pattern="\(\d{2}\)\s\d{4,5}-\d{4}"
+                            <input type="tel" id="userPhone" disabled pattern="\(\d{2}\)\s\d{4,5}-\d{4}"
                                 class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm placeholder-gray-400 text-brand-text focus:outline-none focus:border-brand-blue focus:bg-white transition-all font-medium"
                                 placeholder="(34) 99999-9999">
                         </div>
@@ -1876,13 +1886,21 @@
                     <button type="submit" id="submitLeadBtn"
                         class="w-full mt-6 bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2.5 shadow-lg shadow-green-500/15 transition-all text-sm">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span id="submitBtnText">Liberar Meu Orçamento no WhatsApp</span>
+                        <span id="submitBtnText">Preparar mensagem</span>
                     </button>
-                    <!-- Micro-texto de Consentimento LGPD -->
-                    <p class="text-[10px] text-gray-400 text-center mt-3 font-normal">
-                        Usado exclusivamente para enviar o seu orçamento.
+                    <!-- Informação antes da confirmação -->
+                    <p class="text-sm text-gray-700 text-center mt-3 font-normal">
+                        Evite dados sensíveis. Ao abrir o WhatsApp, a mensagem será compartilhada com o aplicativo. <a href="/privacidade/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Privacidade</a>
                     </p>
                 </form>
+                <div id="leadReview" hidden>
+                    <label for="leadMessage">Mensagem para o WhatsApp</label>
+                    <textarea id="leadMessage" rows="4" readonly></textarea>
+                    <p id="leadStatus" role="status"></p>
+                    <a id="leadContinue" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+                    <button type="button" id="leadCopy">Copiar mensagem</button>
+                    <button type="button" id="leadEdit">Editar dados</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1894,20 +1912,7 @@
                 <i class="fas fa-times text-xl"></i>
             </button>
             <div class="p-8 sm:p-12">
-                <div id="contentPrivacy" class="hidden">
-                    <h2 class="text-2xl font-black text-brand-text mb-6">Política de Privacidade</h2>
-                    <div class="space-y-4 text-gray-600 text-sm leading-relaxed">
-                        <p>A <strong>ClickCell</strong> valoriza e repeita a sua privacidade. Esta política descreve como tratamos as suas informações ao aceder a nossa página de orçamentos e serviços de hardware.</p>
-                        <h3 class="font-bold text-gray-800 mt-6 mb-2">1. Coleta e Uso de Dados</h3>
-                        <p>Nós recolhemos informações limitadas e estritamente necessárias apenas quando opta por entrar em contato connosco via WhatsApp. Os dados partilhados de forma consensual são utilizados exclusivamente para o envio de cotações para a reposição de componentes no nosso laboratório físico.</p>
-                        <h3 class="font-bold text-gray-800 mt-6 mb-2">2. Cookies e Rastreamento</h3>
-                        <p>Utilizamos cookies rigorosamente para fins métricos sobre interações e navegação na página principal (recorrendo a ferramentas padrão como Google Analytics e Google Ads). Estes identificadores são pseudonimizados e funcionam unicamente para otimizar a experiência da plataforma. Não partilhamos, divulgamos e não vendemos quaisquer dados a terceiros.</p>
-                        <h3 class="font-bold text-gray-800 mt-6 mb-2">3. Segurança</h3>
-                        <p>A segurança do seu diálogo de orçamento está salvaguardada no próprio ecossistema do WhatsApp (protegido por criptografia de ponta a ponta).</p>
-                    </div>
-                </div>
-
-                <div id="contentTerms" class="hidden">
+                <div id="contentTerms">
                     <h2 class="text-2xl font-black text-brand-text mb-6">Termos de Uso</h2>
                     <div class="space-y-4 text-gray-600 text-sm leading-relaxed">
                         <p>Ao aceder à página e aos canais virtuais da <strong>ClickCell</strong>, você concorda em cumprir com os termos descritos abaixo acerca da nossa prestação em serviços de laboratório físico e fornecimento de componentes móveis.</p>
@@ -1925,17 +1930,8 @@
     <script>
         function openLegalModal(type) {
             const modal = document.getElementById('legalModal');
-            const privacy = document.getElementById('contentPrivacy');
-            const terms = document.getElementById('contentTerms');
-            
-            // Toggle Display
             modal.classList.remove('hidden');
-            privacy.classList.add('hidden');
-            terms.classList.add('hidden');
-            
-            if (type === 'privacy') privacy.classList.remove('hidden');
-            if (type === 'terms') terms.classList.remove('hidden');
-            
+
             // Animate In
             setTimeout(() => {
                 modal.classList.remove('opacity-0', 'pointer-events-none');
@@ -1985,15 +1981,64 @@
             const phoneInput = document.getElementById('userPhone');
             const devicePartSelect = document.getElementById('devicePart');
             const deviceModelInput = document.getElementById('deviceModel');
-            const submitBtn = document.getElementById('submitLeadBtn');
-            const submitBtnText = document.getElementById('submitBtnText');
-
-            // URL do Google Apps Script (Webhook)
-            // Cole aqui a URL gerada após publicar o seu script do Google Sheets
-            const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwdoQmtH7Y2En-gWnLGHgUMjnYmeGxogemWUlAvXDwmO-TN6vNycvQWWQ8FVG6PQ06s/exec';
+            // P6: nenhum registro externo enquanto a integração não for aprovada.
+            const leadEndpoint = null;
+            document.getElementById('loadMap').onclick = function () {
+                const frame = this.nextElementSibling;
+                frame.src = frame.dataset.src;
+                frame.hidden = false;
+                this.hidden = true;
+            };
+            const review = document.getElementById('leadReview');
+            const message = document.getElementById('leadMessage');
+            const status = document.getElementById('leadStatus');
+            const proceed = document.getElementById('leadContinue');
+            const phoneGroup = document.getElementById('phoneGroup');
+            const callback = document.getElementById('callback');
+            document.getElementById('callbackChoice').hidden = !leadEndpoint;
+            function updateChoice() {
+                const requestReturn = Boolean(leadEndpoint && callback.checked);
+                phoneGroup.hidden = !requestReturn;
+                phoneInput.disabled = !requestReturn;
+                phoneInput.required = requestReturn;
+                if (!requestReturn) phoneInput.value = '';
+                document.getElementById('submitBtnText').textContent = requestReturn
+                    ? 'Registrar pedido de retorno' : 'Preparar mensagem';
+            }
+            callback.onchange = updateChoice;
+            updateChoice();
+            let pending;
+            let closing;
+            function resetReview() {
+                callback.checked = false;
+                updateChoice();
+                pending?.abort();
+                pending = null;
+                status.textContent = '';
+                message.value = '';
+                proceed.removeAttribute('href');
+                review.hidden = true;
+                form.hidden = false;
+            }
+            document.getElementById('leadEdit').onclick = () => {
+                resetReview();
+                deviceModelInput.focus();
+            };
+            document.getElementById('leadCopy').onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(message.value);
+                    status.textContent = 'Mensagem copiada.';
+                } catch {
+                    message.focus();
+                    message.select();
+                    status.textContent = 'Texto selecionado. Use Copiar no seu dispositivo.';
+                }
+            };
 
             // 1. Abrir Modal com Animação
             function openLeadModal(defaultPart = '') {
+                clearTimeout(closing);
+                resetReview();
                 document.body.style.overflow = 'hidden';
 
                 if (defaultPart) {
@@ -2013,15 +2058,16 @@
 
             // 2. Fechar Modal com Animação
             function closeLeadModal() {
+                resetReview();
+                form.reset();
                 document.body.style.overflow = '';
                 
                 modal.classList.add('opacity-0', 'pointer-events-none');
                 modal.querySelector('.bg-white').classList.remove('scale-100');
                 modal.querySelector('.bg-white').classList.add('scale-95');
 
-                setTimeout(() => {
+                closing = setTimeout(() => {
                     modal.classList.add('hidden');
-                    form.reset();
                 }, 300);
             }
 
@@ -2052,7 +2098,7 @@
                     const href = target.getAttribute('href') || '';
                     if ((href.includes('wa.me') || href.includes('api.whatsapp.com')) && 
                         !target.hasAttribute('data-modal-trigger') && 
-                        target.id !== 'submitLeadBtn') {
+                        target !== proceed && target.id !== 'fabWa') {
                         
                         e.preventDefault();
                         let pecaDetectada = 'Outros';
@@ -2076,77 +2122,34 @@
                 e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
             });
 
-            // 6. Submissão do Formulário e Redirecionamento
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
+            form.addEventListener('submit', async event => {
+                event.preventDefault();
+                if (form.hidden || !form.reportValidity()) return;
+                const modelo = deviceModelInput.value.trim();
+                const peca = devicePartSelect.value;
+                message.value = `Olá, ClickCell! Gostaria de um orçamento para ${peca} do aparelho ${modelo}.`;
+                proceed.href = 'https://wa.me/5534997826161?text=' + encodeURIComponent(message.value);
+                form.hidden = true;
+                review.hidden = false;
+                proceed.focus();
+                if (!leadEndpoint || !callback.checked) return;
 
-                const modelValue = deviceModelInput.value.trim();
-                const partValue = devicePartSelect.value;
-                const phoneValue = phoneInput.value.trim();
-
-                submitBtn.disabled = true;
-                submitBtnText.textContent = 'Gerando Orçamento & Redirecionando...';
-                submitBtn.style.opacity = '0.8';
-
-                const formattedMessage = `Olá, acabei de solicitar no site o valor para a troca de ${partValue} do aparelho ${modelValue}. Podem me enviar o orçamento?`;
-                const whatsappUrl = `https://api.whatsapp.com/send?phone=5534997826161&text=${encodeURIComponent(formattedMessage)}`;
-
-                let redirected = false;
-                const doRedirect = () => {
-                    if (!redirected) {
-                        redirected = true;
-                        
-                        if (typeof gtag === 'function') {
-                            gtag('event', 'conversion', {
-                                'send_to': 'AW-11382610222/AzBECMj-oMwZEK6y07Mq'
-                            });
-                        }
-
-                        window.open(whatsappUrl, '_blank');
-                        
-                        setTimeout(() => {
-                            closeLeadModal();
-                            submitBtn.disabled = false;
-                            submitBtnText.textContent = 'Liberar Meu Orçamento no WhatsApp';
-                            submitBtn.style.opacity = '1';
-                        }, 500);
-                    }
-                };
-
-                // Timeout preventivo de resiliência estendida para rede instável (4 segundos)
-                const timeoutId = setTimeout(() => {
-                    console.warn("Sheets webhook timeout fallback. Redirecting client.");
-                    doRedirect();
-                }, 4000);
-
-                if (SHEETS_WEBHOOK_URL && SHEETS_WEBHOOK_URL.trim() !== '') {
-                    fetch(SHEETS_WEBHOOK_URL, {
-                        method: 'POST',
-                        body: JSON.stringify({
-                            modelo: modelValue,
-                            peca: partValue,
-                            whatsapp: phoneValue
-                        })
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data && data.result === 'success') {
-                            clearTimeout(timeoutId);
-                            doRedirect();
-                        } else {
-                            console.error("Sheets webhook failed with response:", data);
-                            clearTimeout(timeoutId);
-                            doRedirect(); // Fallback de resiliência comercial
-                        }
-                    })
-                    .catch(err => {
-                        console.error("Sheets webhook error:", err);
-                        clearTimeout(timeoutId);
-                        doRedirect(); // Fallback de resiliência comercial
+                const request = new AbortController();
+                pending = request;
+                status.textContent = 'Registrando o pedido…';
+                const timeout = setTimeout(() => request.abort(), 4000);
+                try {
+                    const response = await fetch(leadEndpoint, {
+                        method: 'POST', signal: request.signal, referrerPolicy: 'no-referrer', credentials: 'omit',
+                        body: JSON.stringify({modelo, peca, whatsapp: phoneInput.value.trim()})
                     });
-                } else {
-                    clearTimeout(timeoutId);
-                    doRedirect();
+                    if (!response.ok || (await response.json()).result !== 'success') throw Error();
+                    if (pending === request) status.textContent = 'Pedido registrado.';
+                } catch {
+                    if (pending === request) status.textContent = 'Registro não confirmado. Você pode continuar pelo WhatsApp.';
+                } finally {
+                    clearTimeout(timeout);
+                    if (pending === request) pending = null;
                 }
             });
         })();
