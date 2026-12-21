@@ -735,45 +735,10 @@
             display: block;
         }
 
-        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-           FAB WHATSAPP BUTTON
-        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-        .fab-whatsapp {
-            position: fixed;
-            bottom: 28px;
-            right: 24px;
-            z-index: 999;
-            width: 62px;
-            height: 62px;
-            background: #25D366;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 24px rgba(37,211,102,0.45);
-            text-decoration: none;
-            color: white;
-            font-size: 28px;
-            transition: transform 0.3s var(--ease-out-back), box-shadow 0.3s ease;
-        }
-
-        .fab-whatsapp:hover {
-            transform: scale(1.12);
-            box-shadow: 0 12px 32px rgba(37,211,102,0.55);
-        }
-
-        @keyframes fabBounce {
-            0%, 85%, 100% { transform: translateY(0); }
-            90% { transform: translateY(-10px); }
-            95% { transform: translateY(-4px); }
-        }
-
-        .fab-whatsapp.bouncing {
-            animation: fabBounce 0.6s ease;
-        }
     </style>
     <style>
         #loadMap[hidden], .map-container-3d iframe[hidden], #leadModal.hidden, #legalModal.hidden, #leadModal [hidden] { display:none!important }
+        .quick-contact { z-index:101 }
         #leadModal > div { max-height:92svh; overflow-y:auto }
         #leadReview textarea, #leadReview a, #leadReview button { display:block; width:100%; padding:12px; margin-top:8px; box-sizing:border-box; text-align:center }
         #leadReview textarea { text-align:left; border:1px solid #888; border-radius:8px }
@@ -781,13 +746,41 @@
         .offline-css #leadModal, .offline-css #legalModal { position:fixed; inset:0; z-index:110; background:#0008; display:grid; place-items:center; padding:12px }
         .offline-css #leadModal > div, .offline-css #legalModal > div { position:relative; background:white; color:#17181b; padding:20px; border-radius:16px; max-height:90svh; overflow:auto; max-width:440px; box-sizing:border-box; width:100% }
         .offline-css #leadModal :is(input,select,button,label) { display:block; padding:10px; width:100%; box-sizing:border-box; min-height:44px; font-size:16px }
-        #callbackChoice { margin:14px 0; font-size:14px; line-height:1.5 }
-        #callbackChoice label { display:flex; gap:8px; align-items:center; min-height:44px; cursor:pointer }
-        #leadModal #callback { width:20px; height:20px; min-height:20px; flex-shrink:0 }
+
+        #leadForm fieldset { min-width:0; padding:0; border:0; margin:0 }
+        #leadForm fieldset > label { display:block; font-size:14px; font-weight:600; margin:10px 0 4px }
+        #leadForm fieldset > :is(input,textarea) { width:100%; border:1px solid #bbb; padding:10px; border-radius:10px; margin-bottom:10px; color:#202124; font-size:16px; box-sizing:border-box }
+        #leadModal [role=status] { font-size:14px; color:#35363a }
+        .offline-css #leadModal #closeLeadModalBtn { float:right; width:44px; border:none; background:transparent; font-size:22px }
         .offline-css #leadModal i { display:none }
         .offline-css img { max-width:100% }
     </style>
-</head>
+<style>.quick-contact{position:fixed;z-index:9;right:clamp(16px,2vw,32px);bottom:24px}
+.quick-contact a{display:none;text-decoration:none;box-sizing:border-box;align-items:center;justify-content:center;white-space:nowrap}
+.quick-contact a:focus-visible{outline:3px solid #85300e;outline-offset:2px}
+.quick-contact svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.quick-contact .quick-chat{display:flex;width:54px;height:54px;color:#087646;background:white;border:1px solid #dce6df;border-radius:50%;box-shadow:0 4px 20px #15281a1a}
+.quick-chat svg{width:29px;height:29px}
+.quick-chat span{display:none}
+body:has(dialog[open],#leadModal:not(.hidden),#legalModal:not(.hidden),#exitModal.active,header.open) .quick-contact{display:none}
+@media(min-width:821px){
+ body:has(#inicio) .quick-contact{bottom:clamp(84px,11svh,115px)}
+ .quick-contact .quick-chat:hover{background:#effaf4}
+}
+@media(max-width:820px),(max-height:580px) and (pointer:coarse){
+ :root{--quick-height:calc(66px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--quick-height)}
+ body{padding-bottom:var(--quick-height)}
+ .quick-contact{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,26px);inset:auto 0 0;height:var(--quick-height);box-sizing:border-box;background:#fff;box-shadow:0 -4px 20px #1316190d;border-top:1px solid #e9e9ec;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));font:600 12px/1.2 Inter,system-ui,sans-serif}
+ .quick-contact .quick-chat,.quick-contact .quick-call{display:flex;flex-direction:column;gap:3px;height:48px;width:auto;min-width:50px;border:none;box-shadow:none;background:none;border-radius:8px}
+ .quick-contact .quick-call{color:#202124}
+ .quick-chat span{display:inline}
+ .quick-contact svg{width:21px;height:21px}
+ .quick-contact .quick-price{display:flex;height:46px;flex:1;max-width:240px;gap:6px;font-size:clamp(13px,3.6vw,16px);background:#ff5017;color:#151515;border-radius:28px}
+ .quick-price svg{width:16px;height:16px;transform:rotate(-45deg)}
+ html:not(.js) .quick-contact .quick-price{display:none}
+}
+@media(max-width:360px){.quick-price svg{display:none}}
+</style><meta name="clickcell-leads" content="https://script.google.com/macros/s/AKfycbykt5EswYuVHCCsUAnXHF4VsyCbGJ6SWliUKYSa6i7FMxy85Tlu5HLSg_izNpksoxEe/exec"></head>
 
 <body class="antialiased">
 
@@ -803,14 +796,15 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex flex-col sm:flex-row sm:items-center sm:gap-5">
                 <span class="text-xl font-bold tracking-tight text-brand-text leading-none mb-0.5 sm:mb-0">ClickCell</span>
-                <a href="tel:+5534997826161" class="flex text-xs sm:text-sm font-bold text-gray-900 hover:text-brand-blue transition-colors items-center gap-1 sm:gap-1.5">
+                <a data-cta-position="header" href="tel:+5534997826161" class="flex text-xs sm:text-sm font-bold text-gray-900 hover:text-brand-blue transition-colors items-center gap-1 sm:gap-1.5">
                     <i class="fa-solid fa-phone text-[10px] sm:text-xs text-brand-blue"></i>
                     (34) 99782-6161
                 </a>
             </div>
+            <a href="https://wa.me/5534997826161" target="_blank" rel="noopener noreferrer" data-cta-position="header" class="hidden sm:flex items-center ml-auto mr-6 font-semibold text-sm">WhatsApp</a>
             <a href="https://api.whatsapp.com/send?phone=5534997826161" target="_blank" data-cta="true"
                 class="text-xs sm:text-sm font-semibold text-brand-blue hover:underline decoration-2 underline-offset-4 transition-colors">
-                Orçamento WhatsApp &rarr;
+                Ver preço agora &rarr;
             </a>
         </div>
     </nav>
@@ -1643,6 +1637,7 @@
         const exitModal = document.getElementById('exitModal');
 
         function showExitIntent() {
+            if (document.querySelector('#leadModal:not(.hidden)')) return;
             // Only show if not shown before AND user hasn't clicked a CTA
             if (!sessionStorage.getItem('exit_modal_shown') && !sessionStorage.getItem('cta_clicked')) {
                 exitModal.classList.add('active');
@@ -1677,17 +1672,17 @@
         });
     </script>
 
-    <!-- ════════════════════════════════════════════
-         FAB: Floating WhatsApp Button
-    ════════════════════════════════════════════ -->
-    <a id="fabWa" href="https://wa.me/5534997826161?text=Ol%C3%A1%2C%20gostaria%20de%20cotar%20uma%20pe%C3%A7a%20com%20instala%C3%A7%C3%A3o."
-        target="_blank" class="fab-whatsapp" aria-label="Abrir WhatsApp" data-cta="true">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true" width="0" height="0">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="whats" viewBox="0 0 24 24"><path d="M21.5 11.9A9.5 9.5 0 0 1 7.4 20.2L2 21.8l1.6-5.3A9.5 9.5 0 1 1 21.5 11.9Z"/><path fill="currentColor" stroke="none" d="M8.4 6.9c-.5-.1-1.5.6-1.6 1.8-.2 2.1 1.9 5 4.1 6.4 1.8 1.1 4.2 2.3 5.8.7.4-.4.7-1.4.5-1.7l-2.8-1.4c-.3-.1-.4 0-.6.2l-1 1.2c-1.2-.4-3.1-2-3.6-3.3l1-1.2c.2-.2.1-.5 0-.8l-.8-1.7c-.2-.3-.6-.2-1-.2Z"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M7.1 3H4.6C3.4 3 2.9 4 3 5.3A18 18 0 0 0 18.7 21c1.2.1 2.3-.4 2.3-1.6v-2.7c0-.7-.4-1.3-1.1-1.5l-3.6-1.1c-.5-.2-1.1 0-1.5.4l-1.4 1.6a15 15 0 0 1-5.6-5.6l1.6-1.4c.4-.4.6-1 .4-1.5L8.6 4.1A1.6 1.6 0 0 0 7.1 3Z"/></symbol>
+</svg><div class="quick-contact" role="navigation" aria-label="Contato rápido">
+ <a class="quick-call" data-cta-position="quick" href="tel:+5534997826161"><svg aria-hidden="true"><use href="#phone"/></svg>Ligar</a>
+ <a class="quick-chat" data-cta-position="quick" href="https://wa.me/5534997826161" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp direto"><svg aria-hidden="true"><use href="#whats"/></svg><span>WhatsApp</span></a>
+ <a class="quick-price" href="https://wa.me/5534997826161" data-modal-trigger="true" data-cta-position="quick" aria-haspopup="dialog">Ver preço agora<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
 
-    <!-- ════════════════════════════════════════════
-         Count-Up Animation + Slider + FAB Bounce
-    ════════════════════════════════════════════ -->
     <script>
     (function() {
         'use strict';
@@ -1782,24 +1777,11 @@
             slider.addEventListener('click', function(e) { setPosition(e.clientX); });
         }
 
-        // ── 3. FAB BOUNCE every 10 seconds ────────────────────────────
-        var fab = document.getElementById('fabWa');
-        if (fab) {
-            setInterval(function() {
-                fab.classList.add('bouncing');
-                setTimeout(function() { fab.classList.remove('bouncing'); }, 700);
-            }, 10000);
-            // First bounce after 4s
-            setTimeout(function() {
-                fab.classList.add('bouncing');
-                setTimeout(function() { fab.classList.remove('bouncing'); }, 700);
-            }, 4000);
-        }
     })();
     </script>
 
     <!-- ════ Modal de Captura de Leads (CRO) ════ -->
-    <div id="leadModal" class="fixed inset-0 bg-black/60 z-[110] hidden items-center justify-center p-4 backdrop-blur-md transition-opacity duration-300 opacity-0 pointer-events-none flex">
+    <div role="dialog" aria-modal="true" aria-label="Orçamento" id="leadModal" class="fixed inset-0 bg-black/60 z-[110] hidden items-center justify-center p-4 backdrop-blur-md transition-opacity duration-300 opacity-0 pointer-events-none flex">
         <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl relative transform scale-95 transition-transform duration-300 overflow-hidden border border-white">
             <!-- Modal Header Accent Line -->
             <div class="h-1.5 w-full bg-gradient-to-r from-brand-blue to-emerald-500"></div>
@@ -1819,13 +1801,15 @@
                         Solicite seu orçamento.
                     </h3>
                     <p class="text-sm text-gray-500 leading-relaxed font-light">
-                        Informe o aparelho e a peça para preparar sua mensagem.
+                        Preço pelo WhatsApp após avaliação.
                     </p>
                 </div>
 
                 <!-- Formulário -->
                 <form id="leadForm" class="space-y-4">
-                    <!-- Campo 1: Modelo -->
+                    <fieldset>
+ <label for="userName">Nome</label><input id="userName" required autocomplete="name" maxlength="80" placeholder="Seu nome">
+ <label for="userPhone">WhatsApp com DDD</label><input id="userPhone" type="tel" required autocomplete="tel" maxlength="22" placeholder="(34) 99999-9999">
                     <div>
                         <label for="deviceModel" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
                             Qual o modelo do aparelho? *
@@ -1843,7 +1827,7 @@
                     <!-- Campo 2: Peça -->
                     <div>
                         <label for="devicePart" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
-                            Qual peça você precisa? *
+                            Serviço ou peça *
                         </label>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
@@ -1863,35 +1847,18 @@
                         </div>
                     </div>
 
-                    <!-- Campo 3: WhatsApp -->
-                    <div id="callbackChoice" hidden>
-                        <label><input type="checkbox" id="callback"> Quero que a ClickCell me retorne pelo WhatsApp</label>
-                        <p>Ao solicitar retorno, seu número, modelo e peça serão registrados no Google Planilhas para este orçamento. Você pode continuar sem solicitar retorno.</p>
-                    </div>
-                    <div id="phoneGroup" hidden>
-                        <label for="userPhone" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
-                            Seu WhatsApp com DDD *
-                        </label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-400">
-                                <i class="fa-brands fa-whatsapp font-bold"></i>
-                            </span>
-                            <input type="tel" id="userPhone" disabled pattern="\(\d{2}\)\s\d{4,5}-\d{4}"
-                                class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm placeholder-gray-400 text-brand-text focus:outline-none focus:border-brand-blue focus:bg-white transition-all font-medium"
-                                placeholder="(34) 99999-9999">
-                        </div>
-                    </div>
-
+                    <label for="symptom">Defeito apresentado</label>
+ <textarea rows="2" id="symptom" required maxlength="240" placeholder="Ex. Tela trincada e sem toque."></textarea></fieldset>
+ <p role="status"></p>
                     <!-- Botão de Envio -->
                     <button type="submit" id="submitLeadBtn"
                         class="w-full mt-6 bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2.5 shadow-lg shadow-green-500/15 transition-all text-sm">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span id="submitBtnText">Preparar mensagem</span>
+                        <span id="submitBtnText">Ver preço agora</span>
                     </button>
                     <!-- Informação antes da confirmação -->
-                    <p class="text-sm text-gray-700 text-center mt-3 font-normal">
-                        Evite dados sensíveis. Ao abrir o WhatsApp, a mensagem será compartilhada com o aplicativo. <a href="/privacidade/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Privacidade</a>
-                    </p>
+                    <p data-privacy class="text-sm text-gray-700 text-center mt-3 font-normal">
+                        Ao continuar, a ClickCell salva o pedido no Google Planilhas e abre o WhatsApp. Não inclua senhas. <a href="/privacidade/" target="_blank" rel="noopener noreferrer">Privacidade</a></p>
                 </form>
                 <div id="leadReview" hidden>
                     <label for="leadMessage">Mensagem para o WhatsApp</label>
@@ -1973,16 +1940,16 @@
     </script>
 
     <!-- ════ Controle do Modal de Leads ════ -->
+    <script>"use strict";var ClickLead=(()=>{var m=Object.defineProperty;var T=Object.getOwnPropertyDescriptor;var q=Object.getOwnPropertyNames;var w=Object.prototype.hasOwnProperty;var M=(e,t)=>{for(var o in t)m(e,o,{get:t[o],enumerable:!0})},k=(e,t,o,a)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of q(t))!w.call(e,n)&&n!==o&&m(e,n,{get:()=>t[n],enumerable:!(a=T(t,n))||a.enumerable});return e};var C=e=>k(m({},"__esModule",{value:!0}),e);var H={};M(H,{announceEvent:()=>f,bindQuote:()=>A});var l;var S=["tela","bateria","carga","placa","vidro","off","outro"],x=["Apple","Samsung","Motorola","Xiaomi","Outra"];function f(e,t="",o="",a=""){let n={placement:["quick","header","footer","form"].includes(a)?a:"content",service:S.includes(t)?t:"unknown",device_brand:x.includes(o)?o:"unknown",page_path:new URL(document.querySelector("link[rel=canonical]")?.href||location.origin+"/atendimento/").pathname};if(window.dispatchEvent(new CustomEvent("clickcell:preview",{detail:{event:e,...n}})),!!l)try{let r=l.consent();r.analytics===!0&&l.ga4?.(e==="lead_saved"?"generate_lead":e,n),r.ads===!0&&e==="lead_saved"&&l.adsLead?.()}catch{}}var y=document.querySelector('meta[name="clickcell-leads"]')?.content||"";function A(e,t,o){if(!y){let s=e.querySelector("[data-privacy]");s.firstChild.textContent="Registro indispon\xEDvel. Prepare a mensagem e continue pelo WhatsApp. N\xE3o inclua senhas. "}let a=e.querySelector("#userName"),n=e.querySelector("#userPhone"),r=e.querySelector("[role=status]"),g=e.querySelector("[type=submit]"),v=e.querySelector("fieldset"),d=e.querySelector("#symptom"),c;function h(){c?.abort(),c=void 0,v.disabled=g.disabled=!1,r.textContent="";for(let s of[a,n,d])s.setCustomValidity("")}return e.addEventListener("input",s=>{let i=s.target;(i instanceof HTMLInputElement||i instanceof HTMLTextAreaElement)&&i.setCustomValidity("")}),e.onsubmit=async s=>{if(s.preventDefault(),c||e.hidden)return;let i=a.value.trim(),b=n.value.replace(/^(?:\+?55)(?=\D*\d(?:\D*\d){9,10}$)/,"").replace(/[ ()-]/g,"");if(a.setCustomValidity(/\p{L}/u.test(i)?"":"Informe seu nome."),n.setCustomValidity(/^[1-9]\d{9,10}$/.test(b)?"":"Informe o WhatsApp com DDD."),d.setCustomValidity(d.value.trim()?"":"Descreva o defeito apresentado."),!e.reportValidity())return;let _={nome:i,whatsapp:b,...t()},u=c=new AbortController;v.disabled=g.disabled=!0,r.textContent="Registrando seu pedido\u2026";let L=setTimeout(()=>u.abort(),4e3),p=!1;try{if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(y)){let E=await fetch(y,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",body:JSON.stringify(_),signal:u.signal});p=E.ok&&(await E.json()).result==="success"}}catch{}finally{clearTimeout(L)}c===u&&(h(),p&&f("lead_saved"),o(i,p))},h}return C(H);})();
+</script>
     <script>
         (function() {
             const modal = document.getElementById('leadModal');
             const form = document.getElementById('leadForm');
             const closeBtn = document.getElementById('closeLeadModalBtn');
-            const phoneInput = document.getElementById('userPhone');
+
             const devicePartSelect = document.getElementById('devicePart');
             const deviceModelInput = document.getElementById('deviceModel');
-            // P6: nenhum registro externo enquanto a integração não for aprovada.
-            const leadEndpoint = null;
             document.getElementById('loadMap').onclick = function () {
                 const frame = this.nextElementSibling;
                 frame.src = frame.dataset.src;
@@ -1993,27 +1960,12 @@
             const message = document.getElementById('leadMessage');
             const status = document.getElementById('leadStatus');
             const proceed = document.getElementById('leadContinue');
-            const phoneGroup = document.getElementById('phoneGroup');
-            const callback = document.getElementById('callback');
-            document.getElementById('callbackChoice').hidden = !leadEndpoint;
-            function updateChoice() {
-                const requestReturn = Boolean(leadEndpoint && callback.checked);
-                phoneGroup.hidden = !requestReturn;
-                phoneInput.disabled = !requestReturn;
-                phoneInput.required = requestReturn;
-                if (!requestReturn) phoneInput.value = '';
-                document.getElementById('submitBtnText').textContent = requestReturn
-                    ? 'Registrar pedido de retorno' : 'Preparar mensagem';
-            }
-            callback.onchange = updateChoice;
-            updateChoice();
-            let pending;
             let closing;
+            let opener;
+            document.documentElement.classList.add('js');
+            let started=false;
             function resetReview() {
-                callback.checked = false;
-                updateChoice();
-                pending?.abort();
-                pending = null;
+                cancelQuote();
                 status.textContent = '';
                 message.value = '';
                 proceed.removeAttribute('href');
@@ -2038,6 +1990,9 @@
             // 1. Abrir Modal com Animação
             function openLeadModal(defaultPart = '') {
                 clearTimeout(closing);
+                opener=document.activeElement;
+                started=false;
+                ClickLead.announceEvent('quote_form_open','','',opener?.dataset.ctaPosition);
                 resetReview();
                 document.body.style.overflow = 'hidden';
 
@@ -2051,6 +2006,7 @@
                 
                 setTimeout(() => {
                     modal.classList.remove('opacity-0', 'pointer-events-none');
+                    document.getElementById('userName').focus();
                     modal.querySelector('.bg-white').classList.remove('scale-95');
                     modal.querySelector('.bg-white').classList.add('scale-100');
                 }, 10);
@@ -2068,9 +2024,16 @@
 
                 closing = setTimeout(() => {
                     modal.classList.add('hidden');
+                    opener?.focus();
                 }, 300);
             }
 
+            modal.addEventListener('keydown',event=>{
+                if(event.key!=='Tab')return;
+                const items=[...modal.querySelectorAll('a[href],button,input,select,textarea')].filter(el=>!el.matches(':disabled')&&el.getClientRects().length);
+                if(event.shiftKey && document.activeElement===items[0]){event.preventDefault();items.at(-1).focus();}
+                else if(!event.shiftKey && document.activeElement===items.at(-1)){event.preventDefault();items[0].focus();}
+            });
             // Eventos de Fechamento
             closeBtn.addEventListener('click', closeLeadModal);
             modal.addEventListener('click', function(e) {
@@ -2091,14 +2054,19 @@
                 });
             });
 
-            // 4. Bloqueio Global e Intercepção de qualquer link do WhatsApp na página
+            // Os atalhos de contato direto não abrem o formulário.
             document.addEventListener('click', function(e) {
                 const target = e.target.closest('a');
                 if (target) {
+                    if (target.protocol==='tel:' || (target.hostname==='wa.me' && target.dataset.ctaPosition && !target.hasAttribute('data-modal-trigger'))) {
+                        trackConversion();
+                        ClickLead.announceEvent(target.protocol==='tel:'?'phone_click':'whatsapp_click','','',target.dataset.ctaPosition);
+                        return;
+                    }
                     const href = target.getAttribute('href') || '';
                     if ((href.includes('wa.me') || href.includes('api.whatsapp.com')) && 
                         !target.hasAttribute('data-modal-trigger') && 
-                        target !== proceed && target.id !== 'fabWa') {
+                        target !== proceed) {
                         
                         e.preventDefault();
                         let pecaDetectada = 'Outros';
@@ -2116,42 +2084,23 @@
                 }
             });
 
-            // 5. Máscara Inteligente de Telefone
-            phoneInput.addEventListener('input', function(e) {
-                let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
-                e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+            form.addEventListener('input',()=>{
+                if(!started) ClickLead.announceEvent('quote_form_start');
+                started=true;
             });
-
-            form.addEventListener('submit', async event => {
-                event.preventDefault();
-                if (form.hidden || !form.reportValidity()) return;
-                const modelo = deviceModelInput.value.trim();
-                const peca = devicePartSelect.value;
-                message.value = `Olá, ClickCell! Gostaria de um orçamento para ${peca} do aparelho ${modelo}.`;
-                proceed.href = 'https://wa.me/5534997826161?text=' + encodeURIComponent(message.value);
-                form.hidden = true;
-                review.hidden = false;
+            const details=()=>({modelo:deviceModelInput.value.trim(),peca:devicePartSelect.value,defeito:document.getElementById('symptom').value.trim()});
+            const cancelQuote=ClickLead.bindQuote(form,details,(name,saved)=>{
+                const {modelo,peca,defeito}=details();
+                message.value='Olá, ClickCell! Meu nome é '+name+'. Quero saber o preço para '+modelo+' ('+peca+'). Defeito: '+defeito;
+                proceed.href='https://wa.me/5534997826161?text='+encodeURIComponent(message.value);
+                form.hidden=true;
+                review.hidden=false;
+                status.textContent=saved?'Pedido registrado.':'Registro não confirmado. Continue pelo WhatsApp ou edite os dados para tentar novamente.';
                 proceed.focus();
-                if (!leadEndpoint || !callback.checked) return;
-
-                const request = new AbortController();
-                pending = request;
-                status.textContent = 'Registrando o pedido…';
-                const timeout = setTimeout(() => request.abort(), 4000);
-                try {
-                    const response = await fetch(leadEndpoint, {
-                        method: 'POST', signal: request.signal, referrerPolicy: 'no-referrer', credentials: 'omit',
-                        body: JSON.stringify({modelo, peca, whatsapp: phoneInput.value.trim()})
-                    });
-                    if (!response.ok || (await response.json()).result !== 'success') throw Error();
-                    if (pending === request) status.textContent = 'Pedido registrado.';
-                } catch {
-                    if (pending === request) status.textContent = 'Registro não confirmado. Você pode continuar pelo WhatsApp.';
-                } finally {
-                    clearTimeout(timeout);
-                    if (pending === request) pending = null;
-                }
+                ClickLead.announceEvent('quote_form_complete');
+                if(saved){ClickLead.announceEvent('whatsapp_click'); location.assign(proceed.href);}
             });
+            proceed.addEventListener('click',()=>ClickLead.announceEvent('whatsapp_click'));
         })();
     </script>
 </body>
